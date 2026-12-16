@@ -1,3 +1,5 @@
+import * as Sentry from '@sentry/cloudflare';
+
 const MAX_BODY_BYTES = 32 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -229,132 +231,173 @@ async function readBoundedText(request: Request, maxBytes: number): Promise<stri
   }
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
-
-    if (url.pathname === '/api/health') {
-      return jsonResponse({
-        ok: true,
-        service: 'ncd-build',
-        jiraProject: env.JIRA_PROJECT_KEY,
-        jiraConfigured: Boolean(env.JIRA_WEBHOOK_URL),
-      });
-    }
-
-    if (url.pathname === '/api/request') {
-      if (request.method !== 'POST') {
-        return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+export default Sentry.withSentry(
+  (env: Env) => ({
+    dsn: env.SENTRY_DSN,
+    release: env.CF_VERSION_METADATA?.id,
+    environment: env.SENTRY_ENVIRONMENT || 'production',
+    tracesSampleRate: 0.2,
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: false,
+      httpBodies: [],
+      urlQueryParams: false,
+    },
+    beforeSend(event) {
+      // Strict UK GDPR / NHS IG guardrail: strip request bodies, cookies, headers, and user identity
+      if (event.request) {
+        delete event.request.data;
+        delete event.request.cookies;
+        delete event.request.headers;
       }
+      delete event.user;
+      return event;
+    },
+  }),
+  {
+    async fetch(request: Request, env: Env): Promise<Response> {
+      const url = new URL(request.url);
 
-      const rawText = await readBoundedText(request, MAX_BODY_BYTES);
-      if (rawText === null) {
-        return jsonResponse({ ok: false, error: 'Request payload too large.' }, 413);
-      }
-
-      let parsed: AppRequestPayload;
-      try {
-        parsed = JSON.parse(rawText) as AppRequestPayload;
-      } catch {
-        return jsonResponse({ ok: false, error: 'Invalid JSON submission.' }, 400);
-      }
-
-      // Silent honeypot filter for automated bots
-      if (typeof parsed.website_url === 'string' && parsed.website_url.trim().length > 0) {
-        const fakeRef = generateReference();
-        console.log(JSON.stringify({ event: 'honeypot_filtered', reference: fakeRef }));
-        return jsonResponse({ ok: true, reference: fakeRef }, 200);
-      }
-
-      const validated = validatePayload(parsed);
-      if (!validated.ok) {
-        return jsonResponse({ ok: false, error: validated.error }, 400);
-      }
-
-      const reference = generateReference();
-      const jiraPayload = buildJiraWebhookBody(validated.data, reference);
-
-      if (!env.JIRA_WEBHOOK_URL) {
-        console.error(JSON.stringify({ event: 'jira_webhook_unconfigured', reference }));
-        return jsonResponse(
-          {
-            ok: false,
-            error: 'Our automated intake bridge is being finalised. Please email info@nursingcitizendevelopment.com in the meantime.',
-          },
-          503,
-        );
-      }
-
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
-        'User-Agent': 'NCD-Build-Intake/1.0',
-      };
-      if (env.JIRA_WEBHOOK_TOKEN) {
-        headers['X-Automation-Webhook-Token'] = env.JIRA_WEBHOOK_TOKEN;
-      }
-
-      try {
-        const jiraResp = await fetch(env.JIRA_WEBHOOK_URL, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify(jiraPayload),
+      if (url.pathname === '/api/health') {
+        return jsonResponse({
+          ok: true,
+          service: 'ncd-build',
+          jiraProject: env.JIRA_PROJECT_KEY,
+          jiraConfigured: Boolean(env.JIRA_WEBHOOK_URL),
+          sentryConfigured: Boolean(env.SENTRY_DSN),
         });
+      }
 
-        // Drain/close response body safely without buffering unbounded payloads
-        await jiraResp.body?.cancel();
+      if (url.pathname === '/api/request') {
+        if (request.method !== 'POST') {
+          return jsonResponse({ ok: false, error: 'Method not allowed.' }, 405);
+        }
 
-        if (!jiraResp.ok) {
-          console.error(
-            JSON.stringify({
-              event: 'jira_webhook_failed',
-              reference,
-              status: jiraResp.status,
-              pathway: validated.data.pathway,
-            }),
-          );
+        const rawText = await readBoundedText(request, MAX_BODY_BYTES);
+        if (rawText === null) {
+          return jsonResponse({ ok: false, error: 'Request payload too large.' }, 413);
+        }
+
+        let parsed: AppRequestPayload;
+        try {
+          parsed = JSON.parse(rawText) as AppRequestPayload;
+        } catch {
+          return jsonResponse({ ok: false, error: 'Invalid JSON submission.' }, 400);
+        }
+
+        // Silent honeypot filter for automated bots
+        if (typeof parsed.website_url === 'string' && parsed.website_url.trim().length > 0) {
+          const fakeRef = generateReference();
+          console.log(JSON.stringify({ event: 'honeypot_filtered', reference: fakeRef }));
+          return jsonResponse({ ok: true, reference: fakeRef }, 200);
+        }
+
+        const validated = validatePayload(parsed);
+        if (!validated.ok) {
+          return jsonResponse({ ok: false, error: validated.error }, 400);
+        }
+
+        const reference = generateReference();
+        const jiraPayload = buildJiraWebhookBody(validated.data, reference);
+
+        if (!env.JIRA_WEBHOOK_URL) {
+          console.error(JSON.stringify({ event: 'jira_webhook_unconfigured', reference }));
+          Sentry.captureMessage('Jira webhook URL is not configured on ncd-build', {
+            level: 'error',
+            tags: { pathway: validated.data.pathway, reference },
+          });
           return jsonResponse(
             {
               ok: false,
-              error: 'We could not log your request to our triage board right now. Please try again or email info@nursingcitizendevelopment.com.',
+              error: 'Our automated intake bridge is being finalised. Please email info@nursingcitizendevelopment.com in the meantime.',
+            },
+            503,
+          );
+        }
+
+        const headers: Record<string, string> = {
+          'Content-Type': 'application/json',
+          'User-Agent': 'NCD-Build-Intake/1.0',
+        };
+        if (env.JIRA_WEBHOOK_TOKEN) {
+          headers['X-Automation-Webhook-Token'] = env.JIRA_WEBHOOK_TOKEN;
+        }
+
+        try {
+          const jiraResp = await fetch(env.JIRA_WEBHOOK_URL, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(jiraPayload),
+          });
+
+          // Drain/close response body safely without buffering unbounded payloads
+          await jiraResp.body?.cancel();
+
+          if (!jiraResp.ok) {
+            console.error(
+              JSON.stringify({
+                event: 'jira_webhook_failed',
+                reference,
+                status: jiraResp.status,
+                pathway: validated.data.pathway,
+              }),
+            );
+            Sentry.captureMessage(`Jira Automation webhook returned HTTP ${jiraResp.status}`, {
+              level: 'error',
+              tags: {
+                pathway: validated.data.pathway,
+                reference,
+                httpStatus: String(jiraResp.status),
+              },
+            });
+            return jsonResponse(
+              {
+                ok: false,
+                error: 'We could not log your request to our triage board right now. Please try again or email info@nursingcitizendevelopment.com.',
+              },
+              502,
+            );
+          }
+
+          console.log(
+            JSON.stringify({
+              event: 'app_request_logged',
+              reference,
+              pathway: validated.data.pathway,
+              needsSafetyGate: jiraPayload.needsSafetyGate,
+            }),
+          );
+
+          return jsonResponse({ ok: true, reference }, 200);
+        } catch (err) {
+          console.error(
+            JSON.stringify({
+              event: 'jira_webhook_exception',
+              reference,
+              error: err instanceof Error ? err.message : String(err),
+            }),
+          );
+          Sentry.captureException(err, {
+            tags: { pathway: validated.data.pathway, reference },
+          });
+          return jsonResponse(
+            {
+              ok: false,
+              error: 'Temporary connection issue while logging your request. Please try again shortly.',
             },
             502,
           );
         }
-
-        console.log(
-          JSON.stringify({
-            event: 'app_request_logged',
-            reference,
-            pathway: validated.data.pathway,
-            needsSafetyGate: jiraPayload.needsSafetyGate,
-          }),
-        );
-
-        return jsonResponse({ ok: true, reference }, 200);
-      } catch (err) {
-        console.error(
-          JSON.stringify({
-            event: 'jira_webhook_exception',
-            reference,
-            error: err instanceof Error ? err.message : String(err),
-          }),
-        );
-        return jsonResponse(
-          {
-            ok: false,
-            error: 'Temporary connection issue while logging your request. Please try again shortly.',
-          },
-          502,
-        );
       }
-    }
 
-    // Serve static NCD Blue assets with security headers
-    const assetResponse = await env.ASSETS.fetch(request);
-    const out = new Response(assetResponse.body, assetResponse);
-    out.headers.set('X-Content-Type-Options', 'nosniff');
-    out.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-    out.headers.set('X-Frame-Options', 'SAMEORIGIN');
-    return out;
-  },
-} satisfies ExportedHandler<Env>;
+      // Serve static NCD Blue assets with security headers
+      const assetResponse = await env.ASSETS.fetch(request);
+      const out = new Response(assetResponse.body, assetResponse);
+      out.headers.set('X-Content-Type-Options', 'nosniff');
+      out.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+      out.headers.set('X-Frame-Options', 'SAMEORIGIN');
+      return out;
+    },
+  } satisfies ExportedHandler<Env>,
+);

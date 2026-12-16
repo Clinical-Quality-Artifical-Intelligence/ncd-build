@@ -27,10 +27,14 @@ test('CSS uses NCD Blue Liquid Glass tokens and NHS-aligned yellow/navy focus ri
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
-test('Worker avoids hardcoded secrets and Math.random', () => {
+test('Worker avoids hardcoded secrets, Math.random, and Sentry PII leakage', () => {
   assert.doesNotMatch(workerSrc, /Math\.random\(/);
   assert.match(workerSrc, /crypto\.getRandomValues/);
   assert.match(workerSrc, /satisfies ExportedHandler<Env>/);
   assert.match(workerSrc, /X-Automation-Webhook-Token/);
   assert.match(workerSrc, /IG-Safety-Check/);
+  assert.match(workerSrc, /userInfo:\s*false/);
+  assert.match(workerSrc, /httpBodies:\s*\[\]/);
+  assert.match(workerSrc, /delete event\.request\.data/);
+  assert.match(workerSrc, /delete event\.user/);
 });
