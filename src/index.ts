@@ -4,8 +4,20 @@ const MAX_BODY_BYTES = 32 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const PATHWAY_LABELS: Record<string, { label: string; title: string }> = {
+  'citizen-builder': { label: 'Citizen-Builder', title: 'Nurse Citizen Builder (Course Verified)' },
   'cic-grant': { label: 'CIC-Grant', title: 'CIC or Grant Co-Design' },
   'trust-commissioned': { label: 'Trust-Commissioned', title: 'NHS Trust or Commissioned Build' },
+};
+
+const COURSE_LABELS: Record<string, string> = {
+  none: 'Not yet completed',
+  'openai-scope': 'Scope AI Solutions (OpenAI Academy)',
+  'ms-copilot': 'Get started with Microsoft 365 Copilot (Microsoft Learn)',
+  'anthropic-fluency': 'Anthropic Academy: AI Fluency (Anthropic)',
+  'google-genai': 'Introduction to Generative AI (Google Cloud Skills Boost)',
+  'kaggle-ethics': 'Intro to AI Ethics (Kaggle Learn)',
+  'elements-of-ai': 'Elements of AI (University of Helsinki)',
+  'other-vetted': 'Other vetted free AI / NHS Learning Hub course',
 };
 
 const FUNDING_LABELS: Record<string, string> = {
@@ -36,6 +48,9 @@ interface AppRequestPayload {
   role?: unknown;
   appTitle?: unknown;
   problem?: unknown;
+  completedCourse?: unknown;
+  certificateUrl?: unknown;
+  certificateByEmail?: unknown;
   patientData?: unknown;
   clinicalDecision?: unknown;
   funding?: unknown;
@@ -45,13 +60,16 @@ interface AppRequestPayload {
 }
 
 export interface ValidatedRequest {
-  pathway: 'cic-grant' | 'trust-commissioned';
+  pathway: 'citizen-builder' | 'cic-grant' | 'trust-commissioned';
   name: string;
   email: string;
   organisation: string;
   role: string;
   appTitle: string;
   problem: string;
+  completedCourse: string;
+  certificateUrl: string;
+  certificateByEmail: boolean;
   patientData: 'no' | 'unsure' | 'yes';
   clinicalDecision: 'no' | 'unsure' | 'yes';
   funding: string;
@@ -76,8 +94,12 @@ function cleanText(value: unknown, maxLen: number): string {
 
 export function validatePayload(raw: AppRequestPayload): { ok: true; data: ValidatedRequest } | { ok: false; error: string } {
   const pathwayRaw = cleanText(raw.pathway, 40);
-  const pathway: 'cic-grant' | 'trust-commissioned' =
-    pathwayRaw === 'trust-commissioned' ? 'trust-commissioned' : 'cic-grant';
+  const pathway: 'citizen-builder' | 'cic-grant' | 'trust-commissioned' =
+    pathwayRaw === 'trust-commissioned'
+      ? 'trust-commissioned'
+      : pathwayRaw === 'citizen-builder'
+        ? 'citizen-builder'
+        : 'cic-grant';
 
   const name = cleanText(raw.name, 120);
   const email = cleanText(raw.email, 160).toLowerCase();
@@ -85,6 +107,12 @@ export function validatePayload(raw: AppRequestPayload): { ok: true; data: Valid
   const role = cleanText(raw.role, 120);
   const appTitle = cleanText(raw.appTitle, 140);
   const problem = cleanText(raw.problem, 3000);
+  const completedCourseRaw = cleanText(raw.completedCourse, 40);
+  const completedCourse = Object.prototype.hasOwnProperty.call(COURSE_LABELS, completedCourseRaw)
+    ? completedCourseRaw
+    : 'none';
+  const certificateUrl = cleanText(raw.certificateUrl, 500);
+  const certificateByEmail = raw.certificateByEmail === true;
 
   const patientDataRaw = cleanText(raw.patientData, 20);
   const patientData: 'no' | 'unsure' | 'yes' =
@@ -103,6 +131,26 @@ export function validatePayload(raw: AppRequestPayload): { ok: true; data: Valid
   if (role.length < 2) return { ok: false, error: 'Please enter your role or profession.' };
   if (appTitle.length < 3) return { ok: false, error: 'Please enter a short working title for your app or tool.' };
   if (problem.length < 20) return { ok: false, error: 'Please provide at least a short paragraph describing the problem and who benefits.' };
+
+  if (certificateUrl.length > 0 && !/^https:\/\/[^\s]+$/i.test(certificateUrl)) {
+    return { ok: false, error: 'Please enter a valid https:// badge or certificate link (or leave it blank).' };
+  }
+
+  if (pathway === 'citizen-builder') {
+    if (completedCourse === 'none') {
+      return {
+        ok: false,
+        error: 'For the Nurse Citizen Builder pathway, please select one of the completed beginner courses first.',
+      };
+    }
+    if (certificateUrl.length === 0 && !certificateByEmail) {
+      return {
+        ok: false,
+        error: 'Please paste your verifiable badge/certificate link or tick the PDF-by-email confirmation box.',
+      };
+    }
+  }
+
   if (raw.consent !== true) return { ok: false, error: 'Please confirm there is no patient-identifiable data and consent to triage storage.' };
 
   return {
@@ -115,6 +163,9 @@ export function validatePayload(raw: AppRequestPayload): { ok: true; data: Valid
       role,
       appTitle,
       problem,
+      completedCourse,
+      certificateUrl,
+      certificateByEmail,
       patientData,
       clinicalDecision,
       funding,
@@ -131,9 +182,24 @@ export function buildJiraWebhookBody(data: ValidatedRequest, reference: string) 
     data.clinicalDecision === 'yes' ||
     data.clinicalDecision === 'unsure';
 
+  const hasVerifiedCourse =
+    data.completedCourse !== 'none' && (data.certificateUrl.length > 0 || data.certificateByEmail);
+
   const labels = [pathMeta.label, 'build-intake'];
+  if (hasVerifiedCourse) labels.push('Verified-Learner');
   if (needsSafetyGate) labels.push('IG-Safety-Check');
   if (data.funding === 'diy-zero') labels.push('DIY-Check');
+
+  const learnerBlock =
+    data.completedCourse !== 'none'
+      ? [
+          '',
+          '--- CITIZEN DEVELOPER COURSE VERIFICATION ---',
+          `Completed Course: ${COURSE_LABELS[data.completedCourse] ?? data.completedCourse}`,
+          `Badge / Certificate URL: ${data.certificateUrl || 'Not provided (PDF ready to attach on email reply)'}`,
+          `PDF Ready by Email: ${data.certificateByEmail ? 'Yes' : 'No'}`,
+        ].join('\n')
+      : '';
 
   const safetyBlock = needsSafetyGate
     ? [
@@ -167,6 +233,7 @@ export function buildJiraWebhookBody(data: ValidatedRequest, reference: string) 
     '',
     'Problem & Beneficiaries:',
     data.problem,
+    learnerBlock,
     safetyBlock,
     '',
     '--- NEXT ACTIONS (ROVO / TRIAGE) ---',

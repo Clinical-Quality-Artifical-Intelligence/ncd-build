@@ -120,40 +120,51 @@
       </div>
 
       <div class="diy-panel" id="diy-launchpad" hidden tabindex="-1">
-        <p class="eyebrow">Pathway 1 · Start building tonight for £0</p>
-        <h3>Nurse Citizen Developer DIY Launchpad</h3>
-        <p>Everything you need to plan, check safety, and build your own educational or workflow tool is already live and free — no login or call required.</p>
+        <p class="eyebrow">Pathway 1 · Learn safely first, then build (£0)</p>
+        <h3>6 Recommended Free Beginner Courses (With Free Badges or Certificates)</h3>
+        <p>Our citizen development ethos is simple: complete at least one free beginner course below so you have safe AI foundations, then share your badge link or certificate to unlock a <strong>Verified Nurse Citizen Builder</strong> review slot.</p>
         <div class="diy-grid">
-          <a class="diy-link" href="https://practicedev.cloud/docs/build">
-            <strong>Build with AI Guide</strong>
-            <span>How to go from a ward problem to a safe working prototype using modern AI tools.</span>
-            <em>Open Build Guide →</em>
+          <a class="diy-link" href="https://academy.openai.com/public/search?q=Scope+AI+Solutions" target="_blank" rel="noopener">
+            <span class="course-meta">OpenAI Academy · ~1–2 hrs · Official badge</span>
+            <strong>1. Scope AI Solutions</strong>
+            <span>Learn how to define a real problem and check whether AI fits before building.</span>
+            <em>Start free course →</em>
           </a>
-          <a class="diy-link" href="https://practicedev.cloud/docs/teaching/nurse-citizen-developer">
-            <strong>Nurse Citizen Developer Hub</strong>
-            <span>Includes 8 free OpenAI Academy API &amp; Codex badge courses and citizen-developer security rules.</span>
-            <em>Explore Hub →</em>
+          <a class="diy-link" href="https://learn.microsoft.com/en-us/training/paths/get-started-with-microsoft-365-copilot/" target="_blank" rel="noopener">
+            <span class="course-meta">Microsoft Learn · ~2.5 hrs · Verifiable badge</span>
+            <strong>2. Get started with Microsoft 365 Copilot</strong>
+            <span>Matches the NHS Microsoft 365 tenant nurses already work in every day.</span>
+            <em>Start free course →</em>
           </a>
-          <a class="diy-link" href="https://practicedev.cloud/docs/build/free-courses">
-            <strong>Free AI Course Finder</strong>
-            <span>Filter vetted free courses by skill level, platform and nursing role.</span>
-            <em>Find a Course →</em>
+          <a class="diy-link" href="https://www.anthropic.com/learn" target="_blank" rel="noopener">
+            <span class="course-meta">Anthropic Academy · ~2–3 hrs · Certificate</span>
+            <strong>3. Anthropic Academy: AI Fluency</strong>
+            <span>Practical, safety-first AI fluency and critical evaluation for non-developers.</span>
+            <em>Start free course →</em>
           </a>
-          <a class="diy-link" href="https://practicedev.cloud/docs/tools/can-i-use-this">
-            <strong>Can I Use This Tool? Check</strong>
-            <span>Check your data type, platform and purpose before typing anything into an AI tool.</span>
-            <em>Run Safe-Use Check →</em>
+          <a class="diy-link" href="https://www.cloudskillsboost.google/course_templates/536" target="_blank" rel="noopener">
+            <span class="course-meta">Google Cloud · ~45 mins · Shareable badge</span>
+            <strong>4. Introduction to Generative AI</strong>
+            <span>Quickest one-evening starter with an instant verifiable Google Cloud badge.</span>
+            <em>Start free course →</em>
           </a>
-          <a class="diy-link" href="https://handbook.nursingcitizendevelopment.com/">
-            <strong>The Nursing Copilot Handbook v1.2</strong>
-            <span>Free 153-page guide with 411 prompts mapped to the nursing process and NMC Code.</span>
-            <em>Download Free Handbook →</em>
+          <a class="diy-link" href="https://www.kaggle.com/learn/intro-to-ai-ethics" target="_blank" rel="noopener">
+            <span class="course-meta">Kaggle Learn · ~3–4 hrs · PDF certificate</span>
+            <strong>5. Intro to AI Ethics</strong>
+            <span>Grounds new builders in bias, fairness and human accountability (NCD Conscience pillar).</span>
+            <em>Start free course →</em>
           </a>
-          <a class="diy-link" href="https://practicedev.cloud/">
-            <strong>NCD AI Nursing Toolkit</strong>
-            <span>Browse the full open toolkit on web or install the free Android app on Google Play.</span>
-            <em>Open Toolkit →</em>
+          <a class="diy-link" href="https://www.elementsofai.com/" target="_blank" rel="noopener">
+            <span class="course-meta">Univ. of Helsinki · Self-paced · PDF certificate</span>
+            <strong>6. Elements of AI</strong>
+            <span>Gold-standard non-technical AI foundation with zero coding required.</span>
+            <em>Start free course →</em>
           </a>
+        </div>
+        <div class="actions" style="margin-top:22px;">
+          <button class="btn btn-primary" type="button" data-choose-path="citizen-builder">Completed a course? Submit as a Verified Builder →</button>
+          <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build/free-courses">Browse all 100 free courses</a>
+          <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build">Open Build with AI Guide</a>
         </div>
       </div>
     </div>
@@ -177,6 +188,11 @@
           <fieldset style="border:0;padding:0;margin:0 0 8px;">
             <legend style="font:700 .95rem var(--font-display);color:var(--navy);margin-bottom:10px;">Which pathway are you applying under?</legend>
             <div class="pathway-switch">
+              <label class="pathway-opt">
+                <input type="radio" name="pathway" value="citizen-builder">
+                <strong>Nurse Citizen Builder</strong>
+                <span>Individual nurse or student with a completed free starter course</span>
+              </label>
               <label class="pathway-opt">
                 <input type="radio" name="pathway" value="cic-grant" checked>
                 <strong>CIC or grant co-design</strong>
@@ -225,6 +241,35 @@
               <label for="problem">What problem does it solve, and who benefits?</label>
               <span class="hint">Outline the frontline challenge, target users (e.g. nurses, students, carers), and what success looks like.</span>
               <textarea id="problem" name="problem" required maxlength="3000" placeholder="Describe the workflow or education gap, who will use it, and what you have already tried..."></textarea>
+            </div>
+
+            <div class="learner-box" id="learner-verification-box">
+              <h3>Beginner Course &amp; Certificate Check <span id="learner-req-badge" class="small" style="font-weight:600;">(Optional for Trust/grant leads · Required for Nurse Citizen Builders)</span></h3>
+              <p class="learner-intro">Our citizen development ethos encourages every nurse builder to complete at least one free beginner AI course before building. Need a course first? <a href="#pathways" data-choose-path="diy">Open the 6 free starter courses above</a>.</p>
+              <div class="form-grid">
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="completedCourse">Which beginner course have you completed?</label>
+                  <select id="completedCourse" name="completedCourse">
+                    <option value="none">Not yet completed (NHS Trust / grant enquiry)</option>
+                    <option value="openai-scope">Scope AI Solutions — OpenAI Academy (digital badge)</option>
+                    <option value="ms-copilot">Get started with Microsoft 365 Copilot — Microsoft Learn (badge)</option>
+                    <option value="anthropic-fluency">Anthropic Academy: AI Fluency — Anthropic (certificate)</option>
+                    <option value="google-genai">Introduction to Generative AI — Google Cloud Skills Boost (badge)</option>
+                    <option value="kaggle-ethics">Intro to AI Ethics — Kaggle Learn (certificate)</option>
+                    <option value="elements-of-ai">Elements of AI — University of Helsinki (PDF certificate)</option>
+                    <option value="other-vetted">Other vetted free AI / NHS Learning Hub course</option>
+                  </select>
+                </div>
+
+                <div class="field" style="margin-bottom:10px;">
+                  <label for="certificateUrl">Verifiable badge or certificate link (HTTPS)</label>
+                  <input type="url" id="certificateUrl" name="certificateUrl" maxlength="500" placeholder="e.g. https://learn.microsoft.com/... or OpenAI / Credly / badge URL">
+                </div>
+              </div>
+              <label class="consent-check" style="margin-bottom:0;background:#ffffff;">
+                <input type="checkbox" id="certificateByEmail" name="certificateByEmail">
+                <span>I have a downloaded PDF certificate (e.g. Elements of AI, Anthropic Academy, Kaggle, or NHS Learning Hub) ready to reply with by email when NCD CIC contacts me.</span>
+              </label>
             </div>
 
             <div class="field">

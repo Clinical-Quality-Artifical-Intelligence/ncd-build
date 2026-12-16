@@ -17,6 +17,12 @@ test('HTML adheres to NCD brand, accessibility and governance rules', () => {
   assert.match(html, /no patient-identifiable data/i);
   assert.match(html, /DCB0129/);
   assert.match(html, /DTAC/);
+  assert.match(html, /Scope AI Solutions/);
+  assert.match(html, /Get started with Microsoft 365 Copilot/);
+  assert.match(html, /Anthropic Academy: AI Fluency/);
+  assert.match(html, /Introduction to Generative AI/);
+  assert.match(html, /Intro to AI Ethics/);
+  assert.match(html, /Elements of AI/);
 });
 
 test('CSS uses NCD Blue Liquid Glass tokens and NHS-aligned yellow/navy focus ring', () => {

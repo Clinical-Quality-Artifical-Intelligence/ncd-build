@@ -36,10 +36,31 @@
     });
   }
 
+  // Live requirement styling for Nurse Citizen Builder pathway
+  const courseSelect = document.getElementById('completedCourse');
+  const learnerReqBadge = document.getElementById('learner-req-badge');
+
+  function updatePathwayHints() {
+    const selectedRadio = document.querySelector('input[name="pathway"]:checked');
+    const isBuilder = selectedRadio && selectedRadio.value === 'citizen-builder';
+    if (learnerReqBadge) {
+      learnerReqBadge.textContent = isBuilder
+        ? '(Required for Nurse Citizen Builder pathway — select your course + badge link or PDF confirmation)'
+        : '(Optional for Trust/grant leads · Adds a Verified-Learner fast-track tag if completed)';
+    }
+    if (courseSelect) {
+      courseSelect.required = Boolean(isBuilder);
+    }
+  }
+
+  pathRadios.forEach((radio) => radio.addEventListener('change', updatePathwayHints));
+  updatePathwayHints();
+
   pathCards.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const chosen = btn.getAttribute('data-choose-path');
-      highlightCard(chosen);
+      if (btn.tagName === 'A') e.preventDefault();
+      highlightCard(chosen === 'citizen-builder' ? 'diy' : chosen);
 
       if (chosen === 'diy') {
         if (diyPanel) {
@@ -49,10 +70,11 @@
         return;
       }
 
-      if (diyPanel) diyPanel.hidden = true;
+      if (diyPanel && chosen !== 'citizen-builder') diyPanel.hidden = true;
       pathRadios.forEach((radio) => {
         radio.checked = radio.value === chosen;
       });
+      updatePathwayHints();
       if (formSection) {
         formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         const nameInput = document.getElementById('name');
@@ -124,6 +146,9 @@
         role: String(data.get('role') || '').trim(),
         appTitle: String(data.get('appTitle') || '').trim(),
         problem: String(data.get('problem') || '').trim(),
+        completedCourse: String(data.get('completedCourse') || 'none'),
+        certificateUrl: String(data.get('certificateUrl') || '').trim(),
+        certificateByEmail: data.get('certificateByEmail') === 'on',
         patientData: String(data.get('patientData') || 'no'),
         clinicalDecision: String(data.get('clinicalDecision') || 'no'),
         funding: String(data.get('funding') || 'unsure'),
