@@ -1,6 +1,7 @@
 {
   "name": "ncd-build",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "description": "build.nursingcitizendevelopment.com — App Request & Nurse Citizen Developer Front Door wired to Jira Automation",
   "type": "module",
