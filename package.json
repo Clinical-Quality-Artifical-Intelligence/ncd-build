@@ -1,0 +1,18 @@
+{
+  "name": "ncd-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "build.nursingcitizendevelopment.com — App Request & Nurse Citizen Developer Front Door wired to Jira Automation",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "wrangler": "^4.174.0"
+  }
+}

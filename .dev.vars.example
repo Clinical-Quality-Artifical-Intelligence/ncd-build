@@ -1,0 +1,3 @@
+# Never commit real secrets. Copy to .dev.vars for local testing only.
+JIRA_WEBHOOK_URL=https://api-private.atlassian.com/automation/webhooks/jira/a/REPLACE_ME
+JIRA_WEBHOOK_TOKEN=REPLACE_ME
