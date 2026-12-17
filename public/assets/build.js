@@ -107,7 +107,7 @@
   const submitBtn = document.getElementById('submit-btn');
   const statusBox = document.getElementById('form-status');
 
-  function showStatus(kind, title, message, reference) {
+  function showStatus(kind, title, message, reference, showCertUploadLink) {
     if (!statusBox) return;
     statusBox.className = `callout ${kind}`;
     statusBox.hidden = false;
@@ -126,6 +126,18 @@
       refEl.className = 'ref-code';
       refEl.textContent = `Reference: ${reference}`;
       statusBox.appendChild(refEl);
+    }
+
+    if (showCertUploadLink) {
+      const certP = document.createElement('p');
+      certP.style.marginTop = '10px';
+      const certLink = document.createElement('a');
+      certLink.href = 'https://nursingcitizendevelopment.atlassian.net/servicedesk/customer/portal/1/create/10014';
+      certLink.target = '_blank';
+      certLink.rel = 'noopener';
+      certLink.textContent = 'Upload your PDF course certificate now via our NCD Help & Support Desk →';
+      certP.appendChild(certLink);
+      statusBox.appendChild(certP);
     }
 
     statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -185,8 +197,11 @@
         showStatus(
           'green',
           'App request logged with Nursing Citizen Development CIC',
-          'Thank you. Your brief has been added directly to our App Building Requests triage board. We review new submissions within 5 working days and will reply by email with suggested next steps.',
-          result.reference || ''
+          payload.certificateByEmail
+            ? 'Thank you. Your brief is on our App Building Requests board. If you have your PDF certificate handy, upload it now using the link below (quoting your reference code) — or reply with it when we email you within 5 working days.'
+            : 'Thank you. Your brief has been added directly to our App Building Requests triage board. We review new submissions within 5 working days and will reply by email with suggested next steps.',
+          result.reference || '',
+          payload.certificateByEmail
         );
       } catch {
         showStatus(
