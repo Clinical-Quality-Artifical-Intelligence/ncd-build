@@ -24,7 +24,7 @@
 
 <br>
 
-[Live Portal](https://build.nursingcitizendevelopment.com/) · [AI Nursing Toolkit](https://practicedev.cloud/) · [Nursing Copilot Handbook](https://handbook.nursingcitizendevelopment.com/) · [Open Nursing Core (FHIR)](https://opennursingcoreig.com/) · [Report a Bug](https://github.com/Clinical-Quality-Artifical-Intelligence/ncd-build/issues)
+[Live Portal](https://build.nursingcitizendevelopment.com/) · [Interactive Architecture Walkthrough](https://build.nursingcitizendevelopment.com/walkthrough/) · [AI Nursing Toolkit](https://practicedev.cloud/) · [Nursing Copilot Handbook](https://handbook.nursingcitizendevelopment.com/) · [Open Nursing Core (FHIR)](https://opennursingcoreig.com/) · [Report a Bug](https://github.com/Clinical-Quality-Artifical-Intelligence/ncd-build/issues)
 
 </div>
 
@@ -66,6 +66,8 @@ Every course featured in the portal is **100% free** and offers a verifiable dig
 ---
 
 ## Architecture
+
+> **Explore interactively:** Open the **[Live Interactive Architecture Walkthrough](https://build.nursingcitizendevelopment.com/walkthrough/)** to click through all 4 layers, inspect code snippets, and play the 6-step voice walkthrough in your browser.
 
 ```mermaid
 flowchart LR
