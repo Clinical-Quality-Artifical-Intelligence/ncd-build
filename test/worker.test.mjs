@@ -43,4 +43,5 @@ test('Worker avoids hardcoded secrets, Math.random, and Sentry PII leakage', () 
   assert.match(workerSrc, /httpBodies:\s*\[\]/);
   assert.match(workerSrc, /delete event\.request\.data/);
   assert.match(workerSrc, /delete event\.user/);
+  assert.match(workerSrc, /help\.nursingcitizendevelopment\.com/);
 });

@@ -298,6 +298,18 @@ async function readBoundedText(request: Request, maxBytes: number): Promise<stri
   }
 }
 
+const HELP_CENTRE_BASE = 'https://nursingcitizendevelopment.atlassian.net/servicedesk/customer';
+
+const HELP_SHORTCUTS: Record<string, string> = {
+  '/certificate': `${HELP_CENTRE_BASE}/portal/1/create/10014`,
+  '/certificates': `${HELP_CENTRE_BASE}/portal/1/create/10014`,
+  '/support': `${HELP_CENTRE_BASE}/portal/1/create/10012`,
+  '/bug': `${HELP_CENTRE_BASE}/portal/1/create/10012`,
+  '/partner': `${HELP_CENTRE_BASE}/portal/1/create/10015`,
+  '/partners': `${HELP_CENTRE_BASE}/portal/1/create/10015`,
+  '/book': 'https://cal.com/nursingcitizendevelopment',
+};
+
 export default Sentry.withSentry(
   (env: Env) => ({
     dsn: env.SENTRY_DSN,
@@ -325,6 +337,13 @@ export default Sentry.withSentry(
   {
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
+
+      // Clean custom-domain shortcut: help.nursingcitizendevelopment.com -> NCD Help Centre
+      if (url.hostname === 'help.nursingcitizendevelopment.com') {
+        const cleanPath = url.pathname.replace(/\/+$/, '').toLowerCase();
+        const target = HELP_SHORTCUTS[cleanPath] || `${HELP_CENTRE_BASE}/`;
+        return Response.redirect(target, 302);
+      }
 
       if (url.pathname === '/api/health') {
         return jsonResponse({

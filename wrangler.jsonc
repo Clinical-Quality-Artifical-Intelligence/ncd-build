@@ -7,11 +7,15 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/", "/api/*", "/certificate*", "/support*", "/bug*", "/partner*", "/book*"]
   },
   "routes": [
     {
       "pattern": "build.nursingcitizendevelopment.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "help.nursingcitizendevelopment.com",
       "custom_domain": true
     }
   ],
