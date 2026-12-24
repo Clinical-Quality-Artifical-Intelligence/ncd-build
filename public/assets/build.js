@@ -3,7 +3,7 @@
   const menuBtn = document.querySelector('.menu');
   const nav = document.getElementById('nav');
 
-  // Sticky frosted header
+  // Sticky header
   if (header) {
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });

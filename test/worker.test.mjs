@@ -25,7 +25,7 @@ test('HTML adheres to NCD brand, accessibility and governance rules', () => {
   assert.match(html, /Elements of AI/);
 });
 
-test('CSS uses NCD Blue Liquid Glass tokens and NHS-aligned yellow/navy focus ring', () => {
+test('CSS uses NCD colour tokens and NHS-aligned yellow/navy focus ring', () => {
   assert.match(css, /--navy:\s*#011b32/i);
   assert.match(css, /--text-blue:\s*#0068a8/i);
   assert.match(css, /--blue:\s*#01acfd/i);

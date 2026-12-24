@@ -31,7 +31,7 @@ window.WALKTHROUGH_DATA = {
       layer: "entry",
       lines: 538,
       x: 495, y: 26, w: 215, h: 58,
-      role: "Defines the NCD Blue Liquid Glass visual system (#011B32 navy, #0068A8 blue, #01ACFD accent), responsive 3-pathway cards, reduced-motion rules, and NHS-aligned yellow/navy keyboard focus rings.",
+      role: "Defines the NCD flat visual system (#011B32 navy, #0068A8 blue, #01ACFD accent), responsive 3-pathway cards, reduced-motion rules, and NHS-aligned yellow/navy keyboard focus rings.",
       snippet: ":root {\n  --navy: #011b32;\n  --text-blue: #0068a8;\n  --blue: #01acfd;\n}\n:focus-visible {\n  outline: 3px solid #ffeb3b;\n  outline-offset: 2px;\n}"
     },
     {
@@ -135,7 +135,7 @@ window.WALKTHROUGH_DATA = {
     }
   ],
   edges: [
-    { id: "html>css",       from: "html",     to: "css",      label: "loads tokens",      detail: "index.html links build.css for NCD Blue Liquid Glass styling and WCAG 2.2 AA focus indicators." },
+    { id: "html>css",       from: "html",     to: "css",      label: "loads tokens",      detail: "index.html links build.css for NCD flat styling and WCAG 2.2 AA focus indicators." },
     { id: "html>js",        from: "html",     to: "js",       label: "binds form DOM",    detail: "index.html loads build.js to manage pathway toggles, IG callouts, and asynchronous form submission." },
     { id: "wrangler>html",  from: "wrangler", to: "html",     label: "serves ASSETS",     detail: "wrangler.jsonc mounts ./public as Cloudflare Static Assets served globally over HTTPS." },
     { id: "js>worker",      from: "js",       to: "worker",   label: "POST /api/request", detail: "build.js serialises the intake brief and submits it as JSON to the Worker API endpoint." },
