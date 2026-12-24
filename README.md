@@ -56,8 +56,8 @@ Every course featured in the portal is **100% free** and offers a verifiable dig
 
 | Course | Provider | Focus |
 |---|---|---|
-| **Scope AI Solutions** | OpenAI Academy | Framing real problems, defining requirements, and scoping practical AI tools |
-| **Get started with Microsoft 365 Copilot** | Microsoft Learn | Everyday NHS/workplace Microsoft 365 Copilot fundamentals and safe prompting |
+| **AI Foundations** | OpenAI Academy | How AI works, clear prompting, reviewing outputs, and responsible use |
+| **Build foundational generative AI skills** | Microsoft Learn | Responsible AI, effective prompting, and Microsoft Copilot Chat |
 | **AI Fluency** | Anthropic Academy | Effective prompting, critical evaluation, and accountable AI collaboration |
 | **Introduction to Generative AI** | Google Cloud Skills Boost | Core generative AI concepts, model limits, and responsible use |
 | **Intro to AI Ethics** | Kaggle | Fairness, bias detection, human-centred design, and ethical guardrails |
@@ -125,7 +125,7 @@ npm run deploy
 <details>
 <summary><strong>Optional: Embedding a 3-Minute Loom Briefing Video</strong></summary>
 
-In `public/index.html`, replace the button inside `<aside class="briefing-card">` with:
+In `public/index.html`, replace the Loom comment inside the "Pick your route" card with:
 
 ```html
 <div class="loom-embed-wrap">

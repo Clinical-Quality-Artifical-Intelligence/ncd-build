@@ -17,8 +17,8 @@ test('HTML adheres to NCD brand, accessibility and governance rules', () => {
   assert.match(html, /no patient-identifiable data/i);
   assert.match(html, /DCB0129/);
   assert.match(html, /DTAC/);
-  assert.match(html, /Scope AI Solutions/);
-  assert.match(html, /Get started with Microsoft 365 Copilot/);
+  assert.match(html, /academy\.openai\.com\/public\/courses\/ai-foundations/);
+  assert.match(html, /Build foundational generative AI skills/);
   assert.match(html, /Anthropic Academy: AI Fluency/);
   assert.match(html, /Introduction to Generative AI/);
   assert.match(html, /Intro to AI Ethics/);

@@ -11,6 +11,9 @@ const PATHWAY_LABELS: Record<string, { label: string; title: string }> = {
 
 const COURSE_LABELS: Record<string, string> = {
   none: 'Not yet completed',
+  'openai-foundations': 'AI Foundations (OpenAI Academy)',
+  'ms-genai-foundations': 'Build foundational generative AI skills (Microsoft Learn)',
+  // No longer offered on the page; kept so forms opened before the change still submit correctly.
   'openai-scope': 'Scope AI Solutions (OpenAI Academy)',
   'ms-copilot': 'Get started with Microsoft 365 Copilot (Microsoft Learn)',
   'anthropic-fluency': 'Anthropic Academy: AI Fluency (Anthropic)',
