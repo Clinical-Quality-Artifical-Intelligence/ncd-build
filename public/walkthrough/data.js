@@ -21,7 +21,7 @@ window.WALKTHROUGH_DATA = {
       lines: 411,
       x: 205, y: 26, w: 215, h: 58,
       role: "Semantic British-English intake portal presenting 6 vetted free beginner AI courses, 3 submission pathways, JSM PDF certificate upload, Cal.com booking, and upfront NHS clinical safety screening.",
-      snippet: "<select id=\"completedCourse\" name=\"completedCourse\">\n  <option value=\"openai-scope\">Scope AI Solutions — OpenAI Academy</option>\n  <option value=\"ms-copilot\">Get started with Microsoft 365 Copilot</option>\n  <option value=\"anthropic-fluency\">Anthropic Academy: AI Fluency</option>\n</select>"
+      snippet: "<select id=\"completedCourse\" name=\"completedCourse\">\n  <option value=\"openai-foundations\">AI Foundations — OpenAI Academy</option>\n  <option value=\"ms-genai-foundations\">Build foundational generative AI skills</option>\n  <option value=\"anthropic-fluency\">Anthropic Academy: AI Fluency</option>\n</select>"
     },
     {
       id: "css",
