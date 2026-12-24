@@ -71,7 +71,7 @@ Every course featured in the portal is **100% free** and offers a verifiable dig
 
 ```mermaid
 flowchart LR
-    U["Nurse / Student / NHS Team"] --> UI["Static UI (public/)<br/>NCD Blue Liquid Glass · WCAG 2.2 AA"]
+    U["Nurse / Student / NHS Team"] --> UI["Static UI (public/)<br/>NCD flat design · WCAG 2.2 AA"]
     UI -->|"POST /api/request"| W["Cloudflare Worker (src/index.ts)<br/>Validation · Course Check · Safety Flags"]
     W -->|"Encrypted Cloudflare Secrets"| J["Jira Kanban Board (APP)<br/>Auto-labelled Triage Card"]
     W -->|"Zero-PII EU Telemetry"| S["Sentry EU (Frankfurt)<br/>beforeSend Scrubbing"]

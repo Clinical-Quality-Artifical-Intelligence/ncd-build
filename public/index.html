@@ -27,10 +27,10 @@
     </a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
-      <a href="#pathways">3 Pathways</a>
-      <a href="#shipped">What we ship</a>
-      <a href="#process">How scoping works</a>
-      <a href="https://practicedev.cloud/docs/build">Free Build Guide</a>
+      <a href="#pathways">Routes</a>
+      <a href="#shipped">Our work</a>
+      <a href="#process">What happens next</a>
+      <a href="https://practicedev.cloud/docs/build">Free guide</a>
       <a href="https://nursingcitizendevelopment.com/">NCD Home</a>
       <a class="cta" href="#request">Submit an idea</a>
     </nav>
@@ -44,128 +44,114 @@
       <div>
         <p class="eyebrow">Nurse-led · Not-for-profit · Safe by design</p>
         <h1 id="hero-h">Have an idea for a nursing app?<br><span>Choose the right path to build it safely.</span></h1>
-        <p class="lead">Every week, nurses, educators and NHS teams ask how to turn a frontline idea into a working app. Whether you want to build it yourself for free, co-design an open-source CIC tool, or scope a funded Trust build, start here.</p>
+        <p class="lead">Build it yourself for free, co-design an open-source tool with us, or scope a funded NHS build.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#pathways">Choose your pathway</a>
           <a class="btn btn-ghost" href="#request">Submit an app brief</a>
         </div>
       </div>
 
-      <aside class="briefing-card" aria-label="Three-minute briefing overview">
-        <span class="briefing-badge">Start here · 3-minute briefing</span>
-        <h2>Before you book a call, pick your route</h2>
-        <p>Most app ideas fit one of three clear tracks. Picking the right track up front saves weeks of back-and-forth and catches NHS clinical safety requirements early.</p>
-        <ol class="briefing-list">
-          <li><span class="briefing-num">1</span><span><strong>Build it yourself (£0):</strong> Free guides, 411 prompts and developer courses — start tonight.</span></li>
-          <li><span class="briefing-num">2</span><span><strong>CIC or grant co-design:</strong> Open-source, community-interest tools and research bids.</span></li>
-          <li><span class="briefing-num">3</span><span><strong>NHS Trust or commissioned build:</strong> Formal scoping with DPIA, DCB0129 and DTAC screening.</span></li>
+      <aside class="routes" aria-labelledby="routes-h">
+        <h2 id="routes-h">Pick your route</h2>
+        <ol>
+          <li><a href="#path-diy"><strong>Build it yourself</strong>Free guides, prompts and courses</a></li>
+          <li><a href="#path-cic"><strong>CIC or grant co-design</strong>Open-source tools and research bids</a></li>
+          <li><a href="#path-trust"><strong>NHS Trust or commissioned build</strong>Scoped, with safety screening first</a></li>
         </ol>
-        <!-- To embed your 3-minute Loom video, replace this link with a .loom-embed-wrap iframe -->
-        <a class="btn btn-ghost" href="#pathways">Explore all 3 pathways</a>
+        <!-- To add a 3-minute Loom video, place a .loom-embed-wrap iframe here -->
       </aside>
-    </div>
-  </section>
-
-  <section class="stats" aria-label="At a glance">
-    <div class="wrap">
-      <div><strong>3 pathways</strong><span>DIY free learning, CIC co-design or Trust scoping</span></div>
-      <div><strong>Safety first</strong><span>DPIA, DCB0129 &amp; DTAC screened before any build</span></div>
-      <div><strong>Open by default</strong><span>CC BY-NC-SA 4.0 and FHIR UK Core standards</span></div>
-      <div><strong>100% CIC</strong><span>Nurse-led UK Community Interest Company</span></div>
     </div>
   </section>
 
   <section id="pathways" aria-labelledby="pathways-h">
     <div class="wrap">
-      <p class="eyebrow">Step 1 · Match your goal</p>
       <h2 id="pathways-h">Three ways to build with Nursing Citizen Development</h2>
-      <p class="intro">Select the pathway that matches your project. If you want to learn and build your own prototype, you do not need to wait for a meeting — our entire curriculum is free.</p>
+      <p class="intro">If you want to learn and build your own prototype, you can start now. Every course and guide is free.</p>
 
       <div class="cards three">
-        <article class="card path-card" data-path-card="diy">
-          <span class="tag green">Free · Self-serve · £0</span>
-          <h3>1. Build it yourself (DIY)</h3>
-          <p>Ideal for individual nurses, students, educators and aspiring nurse citizen developers who want to learn AI-assisted app building safely.</p>
+        <article class="card path-card" id="path-diy" data-path-card="diy">
+          <span class="tag green">Free</span>
+          <h3>1. Build it yourself</h3>
+          <p>For nurses, students and educators who want to learn to build apps safely with AI.</p>
           <ul class="check-list">
-            <li>Step-by-step Build with AI toolkit guides</li>
-            <li>Free OpenAI API, Codex &amp; Claude learning paths</li>
-            <li>411 verified Copilot prompts &amp; safe-use checks</li>
+            <li>Step-by-step Build with AI guides</li>
+            <li>Free OpenAI and Claude learning paths</li>
+            <li>411 Copilot prompts and safe-use checks</li>
           </ul>
-          <button class="btn btn-ghost" type="button" data-choose-path="diy">Open free DIY launchpad</button>
+          <button class="btn btn-ghost" type="button" data-choose-path="diy">See the free courses</button>
         </article>
 
-        <article class="card path-card" data-path-card="cic-grant">
-          <span class="tag">Open-source · Social impact</span>
+        <article class="card path-card" id="path-cic" data-path-card="cic-grant">
+          <span class="tag">Open source</span>
           <h3>2. CIC or grant co-design</h3>
-          <p>Ideal for charities, universities, NIHR/grant teams and nurse-led initiatives building openly licensed tools for the nursing community.</p>
+          <p>For charities, universities, grant teams and nurse-led projects building open tools.</p>
           <ul class="check-list">
-            <li>Aligned with NCD CIC community interest objects</li>
-            <li>Published openly under CC BY-NC-SA or OSS licences</li>
-            <li>Joint grant scoping, prototyping &amp; clinical review</li>
+            <li>Fits our community interest purpose</li>
+            <li>Published under an open licence</li>
+            <li>Joint grant scoping, prototyping and clinical review</li>
           </ul>
-          <button class="btn btn-primary" type="button" data-choose-path="cic-grant">Submit a CIC / grant brief</button>
+          <button class="btn btn-primary" type="button" data-choose-path="cic-grant">Send a co-design brief</button>
         </article>
 
-        <article class="card path-card" data-path-card="trust-commissioned">
-          <span class="tag amber">Funded · NHS &amp; organisations</span>
+        <article class="card path-card" id="path-trust" data-path-card="trust-commissioned">
+          <span class="tag amber">Funded</span>
           <h3>3. NHS Trust or commissioned build</h3>
-          <p>Ideal for NHS Trusts, ICBs, health boards and universities seeking a dedicated prototype, digital toolkit or capability programme.</p>
+          <p>For NHS Trusts, ICBs, health boards and universities that need a prototype, toolkit or training programme.</p>
           <ul class="check-list">
-            <li>Upfront IG, DPIA, DCB0129 &amp; DTAC pre-screening</li>
-            <li>WCAG 2.2 AA accessibility and UK GDPR by design</li>
-            <li>Clear scoping brief before any development starts</li>
+            <li>Early screening for DPIA, DCB0129 and DTAC</li>
+            <li>Built for accessibility and UK GDPR</li>
+            <li>A clear scope before any development</li>
           </ul>
-          <button class="btn btn-primary" type="button" data-choose-path="trust-commissioned">Submit a Trust / funded brief</button>
+          <button class="btn btn-primary" type="button" data-choose-path="trust-commissioned">Send a funded brief</button>
         </article>
       </div>
 
       <div class="diy-panel" id="diy-launchpad" hidden tabindex="-1">
-        <p class="eyebrow">Pathway 1 · Learn safely first, then build (£0)</p>
-        <h3>6 Recommended Free Beginner Courses (With Free Badges or Certificates)</h3>
-        <p>Our citizen development ethos is simple: complete at least one free beginner course below so you have safe AI foundations, then share your badge link or certificate to unlock a <strong>Verified Nurse Citizen Builder</strong> review slot.</p>
+        <h3>Six free beginner courses</h3>
+        <p>Complete at least one, then share your badge or certificate to get a <strong>Verified Nurse Citizen Builder</strong> review slot.</p>
         <div class="diy-grid">
           <a class="diy-link" href="https://academy.openai.com/public/search?q=Scope+AI+Solutions" target="_blank" rel="noopener">
             <span class="course-meta">OpenAI Academy · ~1–2 hrs · Official badge</span>
             <strong>1. Scope AI Solutions</strong>
             <span>Learn how to define a real problem and check whether AI fits before building.</span>
-            <em>Start free course →</em>
+            <em>Start course</em>
           </a>
           <a class="diy-link" href="https://learn.microsoft.com/en-us/training/paths/get-started-with-microsoft-365-copilot/" target="_blank" rel="noopener">
             <span class="course-meta">Microsoft Learn · ~2.5 hrs · Verifiable badge</span>
             <strong>2. Get started with Microsoft 365 Copilot</strong>
             <span>Matches the NHS Microsoft 365 tenant nurses already work in every day.</span>
-            <em>Start free course →</em>
+            <em>Start course</em>
           </a>
           <a class="diy-link" href="https://www.anthropic.com/learn" target="_blank" rel="noopener">
             <span class="course-meta">Anthropic Academy · ~2–3 hrs · Certificate</span>
             <strong>3. Anthropic Academy: AI Fluency</strong>
             <span>Practical, safety-first AI fluency and critical evaluation for non-developers.</span>
-            <em>Start free course →</em>
+            <em>Start course</em>
           </a>
           <a class="diy-link" href="https://www.cloudskillsboost.google/course_templates/536" target="_blank" rel="noopener">
             <span class="course-meta">Google Cloud · ~45 mins · Shareable badge</span>
             <strong>4. Introduction to Generative AI</strong>
             <span>Quickest one-evening starter with an instant verifiable Google Cloud badge.</span>
-            <em>Start free course →</em>
+            <em>Start course</em>
           </a>
           <a class="diy-link" href="https://www.kaggle.com/learn/intro-to-ai-ethics" target="_blank" rel="noopener">
             <span class="course-meta">Kaggle Learn · ~3–4 hrs · PDF certificate</span>
             <strong>5. Intro to AI Ethics</strong>
             <span>Grounds new builders in bias, fairness and human accountability (NCD Conscience pillar).</span>
-            <em>Start free course →</em>
+            <em>Start course</em>
           </a>
           <a class="diy-link" href="https://www.elementsofai.com/" target="_blank" rel="noopener">
             <span class="course-meta">Univ. of Helsinki · Self-paced · PDF certificate</span>
             <strong>6. Elements of AI</strong>
             <span>Gold-standard non-technical AI foundation with zero coding required.</span>
-            <em>Start free course →</em>
+            <em>Start course</em>
           </a>
         </div>
-        <p style="margin-top:16px;font-size:.9rem;color:var(--ink-soft);"><strong>Already in NHS Digital, CNIO, or IG roles?</strong> For an optional advanced next step beyond the 6 beginner courses, Microsoft offers a free hands-on lab &amp; verifiable credential: <a href="https://learn.microsoft.com/en-us/credentials/applied-skills/secure-ai-solutions-in-the-cloud/" target="_blank" rel="noopener">Microsoft Applied Skills: Secure AI solutions in the cloud</a> (Defender for Cloud, Microsoft Foundry &amp; Microsoft Entra).</p>
+        <p style="margin-top:16px;font-size:.9rem;color:var(--slate);"><strong>Already in NHS Digital, CNIO, or IG roles?</strong> Microsoft also offers a free advanced lab and credential: <a href="https://learn.microsoft.com/en-us/credentials/applied-skills/secure-ai-solutions-in-the-cloud/" target="_blank" rel="noopener">Microsoft Applied Skills: Secure AI solutions in the cloud</a> (Defender for Cloud, Microsoft Foundry &amp; Microsoft Entra).</p>
         <div class="actions" style="margin-top:18px;">
-          <button class="btn btn-primary" type="button" data-choose-path="citizen-builder">Completed a course? Submit as a Verified Builder →</button>
+          <button class="btn btn-primary" type="button" data-choose-path="citizen-builder">Completed a course? Send your idea</button>
           <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build/free-courses">Browse all 100 free courses</a>
-          <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build">Open Build with AI Guide</a>
+          <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build">Open the Build with AI guide</a>
         </div>
       </div>
     </div>
@@ -173,9 +159,8 @@
 
   <section class="alt" id="request" aria-labelledby="request-h">
     <div class="wrap">
-      <p class="eyebrow">Step 2 · Structured scoping brief</p>
-      <h2 id="request-h">Submit an app building request</h2>
-      <p class="intro">Complete this 2-minute brief for Pathway 2 (CIC / grant co-design) or Pathway 3 (NHS Trust / commissioned build). Your submission goes straight into our triage board so nothing gets lost in DMs.</p>
+      <h2 id="request-h">Send us your app idea</h2>
+      <p class="intro">Fill in this short brief. We review every request within 5 working days.</p>
 
       <div class="form-shell">
         <div class="callout red" role="note">
@@ -326,7 +311,7 @@
 
           <div class="form-actions">
             <button class="btn btn-primary" id="submit-btn" type="submit">Submit app request</button>
-            <span class="small">Reviewed within 5 working days · No Jira account needed</span>
+            <span class="small">You don't need an account</span>
           </div>
         </form>
       </div>
@@ -335,33 +320,32 @@
 
   <section class="dark" id="shipped" aria-labelledby="shipped-h">
     <div class="wrap">
-      <p class="eyebrow">Track record · Built by nurses</p>
-      <h2 id="shipped-h">What we have already shipped</h2>
-      <p class="intro">We do not just run workshops — we design, engineer, govern and publish real digital tools used by nurses across the UK.</p>
+      <h2 id="shipped-h">What we have already built</h2>
+      <p class="intro">Digital tools designed and published by nurses.</p>
       <ol class="road">
         <li>
-          <span class="state">Live · Web &amp; Google Play</span>
+          <span class="state">Live on web and Android</span>
           <h3>NCD AI Nursing Toolkit</h3>
-          <p>Accessible WCAG 2.2 AA web toolkit and live Google Play Android app featuring 411 Copilot prompts, interactive safe-use checks and NMC guidance.</p>
-          <a href="https://practicedev.cloud/">Explore toolkit →</a>
+          <p>Guides, 411 Copilot prompts and safe-use checks.</p>
+          <a href="https://practicedev.cloud/">Open the toolkit</a>
         </li>
         <li>
-          <span class="state">Live · v1.2 (Dec 2026)</span>
+          <span class="state">Live</span>
           <h3>The Nursing Copilot Handbook</h3>
-          <p>Automated Python-built 153-page digital handbook, searchable prompt index, CPD log and safe-use card published freely under CC BY-NC-SA 4.0.</p>
-          <a href="https://handbook.nursingcitizendevelopment.com/">View handbook →</a>
+          <p>A free 153-page handbook with a prompt index, CPD log and safe-use card.</p>
+          <a href="https://handbook.nursingcitizendevelopment.com/">Get the handbook</a>
         </li>
         <li>
-          <span class="state">Live · FHIR R4 / UK Core</span>
+          <span class="state">Live</span>
           <h3>Open Nursing Core IG</h3>
-          <p>Open-source HL7 FHIR implementation guide structuring the nursing process so healthcare data is safe, equitable and interoperable.</p>
-          <a href="https://opennursingcoreig.com/">Read standard →</a>
+          <p>An open FHIR guide that lets systems share the nursing process.</p>
+          <a href="https://opennursingcoreig.com/">Read the standard</a>
         </li>
         <li>
-          <span class="state">Research Prototype</span>
+          <span class="state">Research prototype</span>
           <h3>NHS Unified Nursing Validator</h3>
-          <p>Open prototype checking clinical documentation structures for completeness, person-centred language and bias mitigation.</p>
-          <a href="https://github.com/Clinical-Quality-Artifical-Intelligence">Browse GitHub org →</a>
+          <p>Checks documentation for completeness, bias and person-centred language.</p>
+          <a href="https://github.com/Clinical-Quality-Artifical-Intelligence">See our GitHub</a>
         </li>
       </ol>
       <p class="small">All NCD CIC public resources are educational and open research prototypes. They are not medical devices and are not intended for clinical decision-making.</p>
@@ -370,19 +354,18 @@
 
   <section id="process" aria-labelledby="process-h">
     <div class="wrap">
-      <p class="eyebrow">Transparent workflow</p>
       <h2 id="process-h">What happens after you submit</h2>
-      <p class="intro">Every submission is logged directly into our Jira triage workspace and reviewed against clinical safety, reuse and CIC impact criteria.</p>
+      <p class="intro">We check every idea for clinical safety, reuse and community benefit.</p>
       <div class="cards two">
         <article class="card">
-          <span class="tag">Stage 1 · Days 1–3</span>
-          <h3>Triage, reuse &amp; safety check</h3>
-          <p>We check whether an open-source tool or guide in our GitHub organisation already solves 80% of the problem, and screen for DPIA, DCB0129, DTAC and UKCA requirements.</p>
+          <span class="tag">Days 1 to 3</span>
+          <h3>Reuse and safety check</h3>
+          <p>We look for an existing tool that already solves the problem, and screen for DPIA, DCB0129, DTAC and UKCA requirements.</p>
         </article>
         <article class="card">
-          <span class="tag">Stage 2 · Days 4–5</span>
-          <h3>Clear reply with next step</h3>
-          <p>We reply by email with either a curated free DIY starter pack, an invitation to a focused <a href="https://cal.com/nursingcitizendevelopment/discovery-call" target="_blank" rel="noopener">20-minute discovery call (Thu–Fri 12–6 UK)</a>, or a draft scoping brief for grant/Trust funding.</p>
+          <span class="tag">Days 4 to 5</span>
+          <h3>A clear reply</h3>
+          <p>We email you a free starter pack, an invitation to a <a href="https://cal.com/nursingcitizendevelopment/discovery-call" target="_blank" rel="noopener">20-minute call</a> (Thursday and Friday, 12 to 6pm), or a draft scoping brief.</p>
         </article>
       </div>
     </div>
