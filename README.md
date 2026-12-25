@@ -78,6 +78,7 @@ flowchart LR
 ```
 
 - **Frontend (`public/`):** Pure semantic HTML, CSS, and vanilla JavaScript — zero framework bloat, fast loading on NHS ward Wi-Fi and mobile devices.
+- **Design system (`public/assets/tokens.css`):** Shared NCD spacing, type, corner and breakpoint values, copied from the design system and never edited here. Raise the `?v=` number on the stylesheet links with each CSS change.
 - **Backend (`src/index.ts`):** TypeScript Cloudflare Worker handling `GET /api/health` and `POST /api/request` with strict input sanitisation, `crypto.getRandomValues` reference IDs (`NCD-BUILD-XXXXXX`), and server-side webhook forwarding.
 - **Tests (`test/worker.test.mjs`):** Automated guardrail checks verifying NCD brand tokens, NHS-aligned yellow/navy focus rings, WCAG accessibility rules, zero hardcoded secrets, zero `Math.random`, and Sentry PII scrubbing.
 

@@ -130,7 +130,6 @@
 
     if (showCertUploadLink) {
       const certP = document.createElement('p');
-      certP.style.marginTop = '10px';
       const certLink = document.createElement('a');
       certLink.href = 'https://nursingcitizendevelopment.atlassian.net/servicedesk/customer/portal/1/create/10014';
       certLink.target = '_blank';
