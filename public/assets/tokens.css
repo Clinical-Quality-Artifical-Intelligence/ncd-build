@@ -1,0 +1,129 @@
+/* GENERATED from design-tokens.json by build-tokens.mjs. Do not edit. */
+:root {
+  /* Spacing */
+  --space-0: 0px;
+  --space-25: 2px;
+  --space-50: 4px;
+  --space-75: 6px;
+  --space-100: 8px;
+  --space-125: 10px;
+  --space-150: 12px;
+  --space-175: 14px;
+  --space-200: 16px;
+  --space-250: 20px;
+  --space-300: 24px;
+  --space-400: 32px;
+  --space-450: 36px;
+  --space-500: 40px;
+  --space-600: 48px;
+  --space-700: 56px;
+  --space-800: 64px;
+  --space-900: 72px;
+
+  /* Corner radius */
+  --radius-none: 0px;
+  --radius-extra-small: 4px;
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 16px;
+  --radius-large-increased: 20px;
+  --radius-extra-large: 28px;
+  --radius-extra-large-increased: 32px;
+  --radius-extra-extra-large: 48px;
+  --radius-full: 9999px;
+
+  /* Type (rem, so text follows the reader's browser setting) */
+  --type-display-large-size: 3.5625rem;
+  --type-display-large-line: 4rem;
+  --type-display-large-tracking: -0.015625rem;
+  --type-display-large-weight: 400;
+  --type-display-medium-size: 2.8125rem;
+  --type-display-medium-line: 3.25rem;
+  --type-display-medium-tracking: 0rem;
+  --type-display-medium-weight: 400;
+  --type-display-small-size: 2.25rem;
+  --type-display-small-line: 2.75rem;
+  --type-display-small-tracking: 0rem;
+  --type-display-small-weight: 400;
+  --type-headline-large-size: 2rem;
+  --type-headline-large-line: 2.5rem;
+  --type-headline-large-tracking: 0rem;
+  --type-headline-large-weight: 400;
+  --type-headline-medium-size: 1.75rem;
+  --type-headline-medium-line: 2.25rem;
+  --type-headline-medium-tracking: 0rem;
+  --type-headline-medium-weight: 400;
+  --type-headline-small-size: 1.5rem;
+  --type-headline-small-line: 2rem;
+  --type-headline-small-tracking: 0rem;
+  --type-headline-small-weight: 400;
+  --type-title-large-size: 1.375rem;
+  --type-title-large-line: 1.75rem;
+  --type-title-large-tracking: 0rem;
+  --type-title-large-weight: 400;
+  --type-title-medium-size: 1rem;
+  --type-title-medium-line: 1.5rem;
+  --type-title-medium-tracking: 0.009375rem;
+  --type-title-medium-weight: 500;
+  --type-title-small-size: 0.875rem;
+  --type-title-small-line: 1.25rem;
+  --type-title-small-tracking: 0.00625rem;
+  --type-title-small-weight: 500;
+  --type-body-large-size: 1rem;
+  --type-body-large-line: 1.5rem;
+  --type-body-large-tracking: 0.03125rem;
+  --type-body-large-weight: 400;
+  --type-body-medium-size: 0.875rem;
+  --type-body-medium-line: 1.25rem;
+  --type-body-medium-tracking: 0.015625rem;
+  --type-body-medium-weight: 400;
+  --type-body-small-size: 0.75rem;
+  --type-body-small-line: 1rem;
+  --type-body-small-tracking: 0.025rem;
+  --type-body-small-weight: 400;
+  --type-label-large-size: 0.875rem;
+  --type-label-large-line: 1.25rem;
+  --type-label-large-tracking: 0.00625rem;
+  --type-label-large-weight: 500;
+  --type-label-medium-size: 0.75rem;
+  --type-label-medium-line: 1rem;
+  --type-label-medium-tracking: 0.03125rem;
+  --type-label-medium-weight: 500;
+  --type-label-small-size: 0.6875rem;
+  --type-label-small-line: 1rem;
+  --type-label-small-tracking: 0.03125rem;
+  --type-label-small-weight: 500;
+
+  /* Elevation */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px 0px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --elevation-2: 0 1px 2px 0px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --elevation-3: 0 1px 3px 0px rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+  --elevation-4: 0 2px 3px 0px rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15);
+  --elevation-5: 0 4px 4px 0px rgb(0 0 0 / 0.3), 0 8px 12px 6px rgb(0 0 0 / 0.15);
+
+  /* Breakpoints. Media queries cannot read variables: write 600, 840, 1200, 1600 there. */
+  --breakpoint-medium: 600px;
+  --breakpoint-expanded: 840px;
+  --breakpoint-large: 1200px;
+  --breakpoint-extra-large: 1600px;
+
+  /* Layout */
+  --layout-margin-compact: 16px;
+  --layout-margin-wide: 24px;
+  --layout-pane-spacer: 24px;
+  --layout-pane-fixed: 360px;
+  --layout-pane-fixed-large: 412px;
+  --layout-target-min: 48px;
+  --layout-button-height: 40px;
+  --layout-nav-bar-height: 80px;
+  --layout-icon: 24px;
+  --layout-outline: 1px;
+  --layout-focus-width: 3px;
+  --layout-focus-offset: 2px;
+  --layout-margin: var(--layout-margin-compact);
+}
+
+@media (min-width: 600px) {
+  :root { --layout-margin: var(--layout-margin-wide); }
+}

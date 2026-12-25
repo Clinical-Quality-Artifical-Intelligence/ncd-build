@@ -14,7 +14,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="q55ZDTf2GkcQtJnpIEcWsdEiX_iGb3U-5PilLMHOXRM">
   <script src="/assets/stats-choice.js"></script>
-  <link rel="stylesheet" href="/assets/build.css">
+  <link rel="stylesheet" href="/assets/tokens.css?v=2">
+  <link rel="stylesheet" href="/assets/build.css?v=2">
   <script src="/assets/build.js" defer></script>
 </head>
 <body>
@@ -148,8 +149,8 @@
             <em>Start course</em>
           </a>
         </div>
-        <p style="margin-top:16px;font-size:.9rem;color:var(--slate);"><strong>Already in NHS Digital, CNIO, or IG roles?</strong> Microsoft also offers a free advanced lab and credential: <a href="https://learn.microsoft.com/en-us/credentials/applied-skills/secure-ai-solutions-in-the-cloud/" target="_blank" rel="noopener">Microsoft Applied Skills: Secure AI solutions in the cloud</a> (Defender for Cloud, Microsoft Foundry &amp; Microsoft Entra).</p>
-        <div class="actions" style="margin-top:18px;">
+        <p class="small"><strong>Already in NHS Digital, CNIO, or IG roles?</strong> Microsoft also offers a free advanced lab and credential: <a href="https://learn.microsoft.com/en-us/credentials/applied-skills/secure-ai-solutions-in-the-cloud/" target="_blank" rel="noopener">Microsoft Applied Skills: Secure AI solutions in the cloud</a> (Defender for Cloud, Microsoft Foundry &amp; Microsoft Entra).</p>
+        <div class="actions">
           <button class="btn btn-primary" type="button" data-choose-path="citizen-builder">Completed a course? Send your idea</button>
           <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build/free-courses">Browse all 100 free courses</a>
           <a class="btn btn-ghost" href="https://practicedev.cloud/docs/build">Open the Build with AI guide</a>
@@ -172,8 +173,8 @@
         <div id="form-status" class="callout" hidden tabindex="-1" role="status" aria-live="polite"></div>
 
         <form id="app-request-form" novalidate>
-          <fieldset style="border:0;padding:0;margin:0 0 8px;">
-            <legend style="font:700 .95rem var(--font-display);color:var(--navy);margin-bottom:10px;">Which pathway are you applying under?</legend>
+          <fieldset class="pathway-set">
+            <legend>Which pathway are you applying under?</legend>
             <div class="pathway-switch">
               <label class="pathway-opt">
                 <input type="radio" name="pathway" value="citizen-builder">
@@ -231,10 +232,10 @@
             </div>
 
             <div class="learner-box" id="learner-verification-box">
-              <h3>Beginner Course &amp; Certificate Check <span id="learner-req-badge" class="small" style="font-weight:600;">(Optional for Trust/grant leads · Required for Nurse Citizen Builders)</span></h3>
+              <h3>Beginner Course &amp; Certificate Check <span id="learner-req-badge" class="small">(Optional for Trust/grant leads · Required for Nurse Citizen Builders)</span></h3>
               <p class="learner-intro">Our citizen development ethos encourages every nurse builder to complete at least one free beginner AI course before building. Need a course first? <a href="#pathways" data-choose-path="diy">Open the 6 free starter courses above</a>.</p>
               <div class="form-grid">
-                <div class="field" style="margin-bottom:10px;">
+                <div class="field full">
                   <label for="completedCourse">Which beginner course have you completed?</label>
                   <select id="completedCourse" name="completedCourse">
                     <option value="none">Not yet completed (NHS Trust / grant enquiry)</option>
@@ -248,18 +249,18 @@
                   </select>
                 </div>
 
-                <div class="field" style="margin-bottom:10px;">
+                <div class="field full">
                   <label for="certificateUrl">Verifiable badge or certificate link (HTTPS)</label>
                   <input type="url" id="certificateUrl" name="certificateUrl" maxlength="500" placeholder="e.g. https://learn.microsoft.com/... or OpenAI / Credly / badge URL">
                 </div>
               </div>
-              <label class="consent-check" style="margin-bottom:0;background:#ffffff;">
+              <label class="consent-check">
                 <input type="checkbox" id="certificateByEmail" name="certificateByEmail">
                 <span>I have a downloaded PDF certificate (e.g. Elements of AI, Anthropic Academy, Kaggle, or NHS Learning Hub) — I will <a href="https://nursingcitizendevelopment.atlassian.net/servicedesk/customer/portal/1/create/10014" target="_blank" rel="noopener">upload my PDF certificate via the NCD Help &amp; Support Desk</a> (no login needed) or reply with it by email when NCD CIC contacts me.</span>
               </label>
             </div>
 
-            <div class="field">
+            <div class="field full">
               <label for="patientData">Will it process patient-identifiable data (PID)?</label>
               <select id="patientData" name="patientData" required>
                 <option value="no">No — educational, anonymous or synthetic data only</option>
@@ -268,7 +269,7 @@
               </select>
             </div>
 
-            <div class="field">
+            <div class="field full">
               <label for="clinicalDecision">Will it support clinical decisions, triage or diagnosis?</label>
               <select id="clinicalDecision" name="clinicalDecision" required>
                 <option value="no">No — learning, admin or workflow support only</option>
@@ -277,7 +278,7 @@
               </select>
             </div>
 
-            <div class="field full" style="margin-bottom:0;">
+            <div class="field full">
               <div id="ig-safety-notice" class="callout amber" hidden>
                 <strong>Information Governance &amp; Clinical Safety gate applies</strong>
                 <p>Tools touching patient data or clinical decisions require upfront DPIA, NHS DCB0129/DCB0160 Clinical Safety Officer oversight, DTAC assessment and MHRA medical-device screening before any clinical pilot. Your request will automatically be flagged for our IG &amp; Safety triage stage.</p>
